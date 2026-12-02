@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#111827">
+  <title>Camera Drawing Board</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header class="header">
+    <div><h1>Camera Drawing Board</h1><p>Use your finger, stylus or mouse to draw over the camera.</p></div>
+    <div id="cameraStatus" class="status">Camera not started</div>
+  </header>
+  <section class="camera-container" id="cameraContainer">
+    <video id="camera" autoplay playsinline muted></video>
+    <canvas id="drawingCanvas"></canvas>
+    <div id="cameraMessage" class="camera-message"><h2>Camera Drawing Board</h2><p>Tap “Start Camera” to begin.</p></div>
+  </section>
+  <section class="toolbar">
+    <button id="startCameraBtn" class="primary" type="button">📷 Start Camera</button>
+    <button id="switchCameraBtn" type="button" disabled>🔄 Switch Camera</button>
+    <button id="undoBtn" type="button">↩ Undo</button>
+    <button id="clearBtn" type="button">🗑 Clear</button>
+    <button id="saveBtn" class="save-button" type="button">💾 Save Image</button>
+  </section>
+  <section class="drawing-controls">
+    <div class="control-group"><label for="colorPicker">Pen Colour</label><input type="color" id="colorPicker" value="#ff0000"></div>
+    <div class="quick-colors">
+      <button class="color-button red active" data-color="#ff0000" aria-label="Red pen" type="button"></button>
+      <button class="color-button yellow" data-color="#ffff00" aria-label="Yellow pen" type="button"></button>
+      <button class="color-button green" data-color="#00ff66" aria-label="Green pen" type="button"></button>
+      <button class="color-button blue" data-color="#0099ff" aria-label="Blue pen" type="button"></button>
+      <button class="color-button white" data-color="#ffffff" aria-label="White pen" type="button"></button>
+      <button class="color-button black" data-color="#000000" aria-label="Black pen" type="button"></button>
+    </div>
+    <div class="control-group brush-control"><label for="brushSize">Brush Size: <strong id="brushSizeValue">6</strong> px</label><input type="range" id="brushSize" min="1" max="40" value="6"></div>
+  </section>
+  <footer>Camera access requires browser permission. On mobile devices, serve this page over HTTPS.</footer>
+</main>
+<canvas id="captureCanvas" hidden></canvas>
+<script src="app.js"></script>
+</body>
+</html>
